@@ -50,7 +50,26 @@ namespace ProyectoElectiva2.Services
 
         public void UpdateTask(TaskModel task)
         {
-            throw new NotImplementedException();
+            if (task == null)
+                throw new ArgumentNullException(nameof(task));
+
+            var existing = _tasks.FirstOrDefault(t => t.Id == task.Id);
+            if (existing != null)
+            {
+                existing.Title = task.Title ?? existing.Title;
+                existing.Description = task.Description ?? existing.Description;
+                existing.IsCompleted = task.IsCompleted;
+            }
         }
+
+        public void MarkAsCompleted(int id)
+        {
+            var task = _tasks.FirstOrDefault(t => t.Id == id);
+            if (task != null)
+            {
+                task.IsCompleted = true;
+            }
+        }
+
     }
 }

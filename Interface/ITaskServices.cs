@@ -2,6 +2,7 @@
 
 namespace ProyectoElectiva2.Interface
 {
+
     public interface ITaskServices
     {
         void AddTask(TaskModel task);
@@ -9,5 +10,7 @@ namespace ProyectoElectiva2.Interface
         TaskModel GetTask(int id);
         void UpdateTask(TaskModel task);
         void DeleteTask(int id);
+        void MarkAsCompleted(int id); // ← Agrega esta línea
     }
+
 }

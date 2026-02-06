@@ -47,6 +47,46 @@ namespace ProyectoElectiva2.Controllers
             var tasks = _taskServices.GetAllTasks();
             return Ok(tasks);
         }
-        // copia de seguridad en github
+
+        // PUT: api/tareas/{id}
+        [HttpPut("{id}")]
+        public IActionResult UpdateTask(int id, [FromBody] TaskModel model)
+        {
+            if (model == null || model.Id != id)
+                return BadRequest("Datos inválidos o ID no coincide.");
+
+            var existingTask = _taskServices.GetTask(id);
+            if (existingTask == null)
+                return NotFound($"No se encontró la tarea con ID {id}.");
+
+            _taskServices.UpdateTask(model);
+            return Ok(new { message = "Tarea actualizada correctamente", task = model });
+        }
+
+        // DELETE: api/tareas/{id}
+        [HttpDelete("{id}")]
+        public IActionResult DeleteTask(int id)
+        {
+            var existingTask = _taskServices.GetTask(id);
+            if (existingTask == null)
+                return NotFound($"No se encontró la tarea con ID {id}.");
+
+            _taskServices.DeleteTask(id);
+            return Ok(new { message = $"Tarea con ID {id} eliminada correctamente" });
+        }
+
+        // PATCH: api/tareas/{id}/completar
+        [HttpPatch("{id}/completar")]
+        public IActionResult MarkAsCompleted(int id)
+        {
+            var task = _taskServices.GetTask(id);
+            if (task == null)
+                return NotFound($"No se encontró la tarea con ID {id}.");
+
+            _taskServices.MarkAsCompleted(id);
+            return Ok(new { message = "Tarea marcada como completada", task = task });
+        }
+
+        // copia de seguridad en github 03
     }
 }
